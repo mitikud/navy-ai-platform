@@ -54,3 +54,9 @@ Thumbs.db
 .terraform/
 *.tfstate
 *.tfstate.*
+
+# Test reports
+reports/
+coverage.xml
+.coverage
+htmlcov/
