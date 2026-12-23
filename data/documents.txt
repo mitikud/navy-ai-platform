@@ -1,0 +1,5 @@
+Artificial intelligence enables automation.
+Machine learning learns patterns from data.
+
+RAG improves answers using retrieved information.
+Vector databases store embeddings.

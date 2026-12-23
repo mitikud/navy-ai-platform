@@ -1,0 +1,123 @@
+# NavyAI — Enterprise AI Engineering Platform
+
+## Overview
+
+NavyAI is an independent, educational enterprise AI engineering platform designed to demonstrate the development, integration, evaluation, governance, and deployment of AI capabilities within a simulated financial services environment.
+
+The platform focuses on responsible AI, Retrieval-Augmented Generation (RAG), Large Language Models (LLMs), AI agents, data engineering, cloud-native architecture, and AI operations.
+
+## Project Objectives
+
+- Develop enterprise-grade AI applications.
+- Implement structured and unstructured data ingestion pipelines.
+- Build RAG-based knowledge assistants.
+- Integrate large language models and AI agents.
+- Evaluate model accuracy, groundedness, and reliability.
+- Implement AI governance, security, and transparency controls.
+- Establish automated testing and CI/CD pipelines.
+- Deploy scalable AI services using Azure cloud technologies.
+
+## Technology Stack
+
+| Category | Technology |
+|---|---|
+| Programming | Python, Java, TypeScript, SQL |
+| Machine Learning | Scikit-learn, NumPy, Pandas |
+| Deep Learning | PyTorch |
+| AI Orchestration | LangChain, LangGraph |
+| AI Platform | Microsoft Foundry, Azure OpenAI |
+| Backend | FastAPI, Spring Boot |
+| Frontend | Angular |
+| Database | PostgreSQL, MongoDB |
+| Vector Database | pgvector, Chroma |
+| Graph Database | Neo4j |
+| Data Engineering | Apache Spark, Databricks |
+| Model Management | MLflow |
+| Testing | Pytest, JUnit |
+| Infrastructure | Docker, Kubernetes, Azure |
+| CI/CD | GitHub Actions |
+| Observability | OpenTelemetry, ELK, Prometheus, Grafana |
+
+## Implementation Progress
+
+- [x] AI engineering foundations — instructional implementation
+- [x] Python foundations — instructional implementation
+- [x] Banking intent classification — instructional implementation
+- [x] Document ingestion pipeline — instructional implementation
+- [ ] Mathematics for AI
+- [ ] Machine learning and model evaluation
+- [ ] Deep learning
+- [ ] Natural language processing
+- [ ] Embedding generation
+- [ ] Vector databases
+- [ ] Retrieval-Augmented Generation
+- [ ] Large language model integration
+- [ ] Prompt engineering
+- [ ] AI agents and tool calling
+- [ ] Enterprise REST APIs
+- [ ] Angular frontend
+- [ ] AI security and governance
+- [ ] Model catalog and registration
+- [ ] Azure cloud deployment
+- [ ] MLOps and LLMOps
+- [ ] Production monitoring and incident management
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.12
+- Git
+- VS Code
+
+### Installation
+
+```powershell
+python -m venv .venv
+
+.\.venv\Scripts\Activate.ps1
+
+python -m pip install -r requirements.txt
+```
+
+### Run the Intent Classifier
+
+```powershell
+python machine-learning/intent_classifier.py
+```
+
+### Run the Document Ingestion Pipeline
+
+```powershell
+python ai-service/main.py
+```
+
+### Run Unit Tests
+
+```powershell
+cd ai-service
+
+python -m pytest -v
+```
+
+## Responsible AI Principles
+
+The platform is designed around the following principles:
+
+- Fairness
+- Transparency
+- Accountability
+- Privacy and security
+- Reliability and safety
+- Human oversight
+- Continuous evaluation
+
+## Disclaimer
+
+This is an independent educational and portfolio project. It is not affiliated with Navy Federal Credit Union or any other financial institution.
+
+All banking policies, member records, and financial datasets used in this project are fictional or synthetic. The application is not intended for real-world financial decision-making.
+
+## Project Status
+
+Active development.
