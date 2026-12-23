@@ -11,13 +11,16 @@ on:
     branches:
       - main
       - develop
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   test:
+    name: Python Quality and Testing
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout repository
@@ -36,6 +39,31 @@ jobs:
 
       - name: Check dependencies
         run: python -m pip check
+
+      - name: Validate Python syntax
+        run: |
+          python -m compileall -q ai-service mathematics machine-learning
+
+      - name: Create report directory
+        run: mkdir -p reports
+
+      - name: Run unit tests with coverage
+        working-directory: ai-service
+        run: |
+          python -m pytest -v \
+            --cov=navy_ai \
+            --cov-report=term-missing \
+            --cov-report=xml:../reports/coverage.xml \
+            --junitxml=../reports/test-results.xml
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: navy-ai-test-reports
+          path: reports/
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Run unit tests
         working-directory: ai-service

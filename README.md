@@ -121,3 +121,33 @@ All banking policies, member records, and financial datasets used in this projec
 ## Project Status
 
 Active development.
+
+## Mathematics for AI Engineering
+
+The platform includes a foundational vector
+mathematics library implemented in Python.
+
+### Implemented capabilities
+
+- Scalar, vector, matrix and tensor representation
+- Vector addition and subtraction
+- Scalar multiplication
+- Dot product
+- Vector magnitude
+- Vector normalization
+- Dimension validation
+- Automated mathematical unit tests
+
+### Continuous Integration
+
+GitHub Actions provides:
+
+- Python dependency validation
+- Python syntax validation
+- Automated unit testing
+- Code coverage reporting
+- Downloadable test artifacts
+
+These mathematical components provide the
+foundation for future embedding generation,
+semantic search and RAG implementations.
