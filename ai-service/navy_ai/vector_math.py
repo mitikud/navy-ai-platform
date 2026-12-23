@@ -13,6 +13,15 @@ def validate_vectors(
         raise ValueError(
             "Vectors must have equal dimensions"
         )
+    if not all(math.isfinite(x) for x in a):
+        raise ValueError(
+            "Vector A contains non-finite values"
+        )
+
+    if not all(math.isfinite(x) for x in b):
+        raise ValueError(
+            "Vector B contains non-finite values"
+        )
 
 
 def add(
@@ -90,3 +99,61 @@ def normalize(
         value / length
         for value in vector
     ]
+
+def euclidean_distance(
+    a: list[float],
+    b: list[float]
+) -> float:
+
+    validate_vectors(a, b)
+
+    return math.sqrt(
+        sum(
+            (x - y) ** 2
+            for x, y in zip(a, b)
+        )
+    )
+
+
+def manhattan_distance(
+    a: list[float],
+    b: list[float]
+) -> float:
+
+    validate_vectors(a, b)
+
+    return sum(
+        abs(x - y)
+        for x, y in zip(a, b)
+    )
+
+
+def cosine_similarity(
+    a: list[float],
+    b: list[float]
+) -> float:
+
+    validate_vectors(a, b)
+
+    magnitude_a = magnitude(a)
+
+    magnitude_b = magnitude(b)
+
+    if magnitude_a == 0 or magnitude_b == 0:
+        raise ValueError(
+            "Cosine similarity requires nonzero vectors"
+        )
+
+    similarity = dot_product(a, b) / (
+        magnitude_a * magnitude_b
+    )
+
+    return max(-1.0, min(1.0, similarity))
+
+
+def cosine_distance(
+    a: list[float],
+    b: list[float]
+) -> float:
+
+    return 1.0 - cosine_similarity(a, b)

@@ -2,6 +2,8 @@ import pytest
 
 from navy_ai.preprocessing import clean_text
 
+# Mocking AI providers
+from unittest.mock import Mock
 
 def test_removes_extra_whitespace():
 
@@ -36,10 +38,6 @@ def test_invalid_input():
 def test_clean_text(raw_text, expected):
 
     assert clean_text(raw_text) == expected
-
-# Mocking AI providers
-from unittest.mock import Mock
-
 
 def generate_answer(provider, question):
 

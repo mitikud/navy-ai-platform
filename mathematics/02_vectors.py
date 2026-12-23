@@ -1,3 +1,6 @@
+
+import math
+
 member_vector = [
     35,
     85000,
@@ -62,8 +65,6 @@ print(result)
 # For a two-dimensional vector:
 # ||v||=sqrt{x^2+y^2}
 
-import math
-
 
 def magnitude(vector: list[float]) -> float:
 
@@ -82,8 +83,6 @@ print(magnitude([3, 4]))
 # 5. Vector normalization
 # Normalization here means converting a nonzero vector into a unit vector with magnitude 1 while preserving its direction.
 # hat{v}=frac{v}{||v||}
-
-import math
 
 
 def normalize(vector: list[float]) -> list[float]:
