@@ -121,3 +121,80 @@ All banking policies, member records, and financial datasets used in this projec
 ## Project Status
 
 Active development.
+
+## Mathematics for AI Engineering
+
+The platform includes a foundational vector
+mathematics library implemented in Python.
+
+### Implemented capabilities
+
+- Scalar, vector, matrix and tensor representation
+- Vector addition and subtraction
+- Scalar multiplication
+- Dot product
+- Vector magnitude
+- Vector normalization
+- Dimension validation
+- Automated mathematical unit tests
+
+### Continuous Integration
+
+GitHub Actions provides:
+
+- Python dependency validation
+- Python syntax validation
+- Automated unit testing
+- Code coverage reporting
+- Downloadable test artifacts
+
+These mathematical components provide the
+foundation for future embedding generation,
+semantic search and RAG implementations.
+
+## Vector Retrieval Engine
+
+NavyAI includes an educational in-memory vector
+retrieval engine implemented using Python.
+
+### Supported Similarity Metrics
+
+- Cosine similarity
+- Cosine distance
+- Euclidean distance
+- Manhattan distance
+
+### Retrieval Capabilities
+
+- Document indexing and deletion
+- Embedding dimension validation
+- Top-K nearest-neighbor search
+- Similarity threshold filtering
+- Deterministic result ranking
+- Document metadata preservation
+
+### Mathematical Foundations
+
+- Vector arithmetic
+- Vector normalization
+- Dot products
+- Matrix multiplication
+- Matrix transpose
+- Artificial neuron calculations
+
+### Quality Assurance
+
+- Pytest automated unit tests
+- Ruff static code analysis
+- Code coverage reporting
+- Retrieval smoke testing
+- GitHub Actions CI
+
+### Current Limitations
+
+The retrieval engine uses manually assigned
+educational embeddings and in-memory storage.
+
+Actual embedding models, persistent vector
+databases, authorization and RAG integration
+will be implemented in subsequent modules.

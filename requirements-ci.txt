@@ -1,0 +1,8 @@
+numpy
+pandas
+scikit-learn
+pydantic>=2,<3
+python-dotenv
+pytest
+pytest-cov
+ruff
