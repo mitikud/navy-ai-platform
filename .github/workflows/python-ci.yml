@@ -80,6 +80,14 @@ jobs:
       - name: Run statistics smoke test
         run: python ai-service/statistics_demo.py
 
+      - name: Run mathematics foundation smoke tests
+        run: |
+          python mathematics/08_statistics.py
+          python mathematics/09_probability.py
+          python mathematics/10_gradient_descent.py
+          python mathematics/11_softmax.py
+          python mathematics/12_artificial_neuron.py
+
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v4
