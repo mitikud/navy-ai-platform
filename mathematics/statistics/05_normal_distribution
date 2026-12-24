@@ -1,0 +1,30 @@
+import math
+
+
+def normal_pdf(
+    x: float,
+    mean: float,
+    std: float
+) -> float:
+
+    if std <= 0:
+        raise ValueError(
+            "Standard deviation must be positive"
+        )
+
+    coefficient = 1 / (
+        std * math.sqrt(2 * math.pi)
+    )
+
+    exponent = -0.5 * (
+        (x - mean) / std
+    ) ** 2
+
+    return coefficient * math.exp(exponent)
+
+
+if __name__ == "__main__":
+
+    print(normal_pdf(300, 300, 50))
+
+    print(normal_pdf(400, 300, 50))

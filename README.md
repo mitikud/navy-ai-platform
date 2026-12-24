@@ -198,3 +198,36 @@ educational embeddings and in-memory storage.
 Actual embedding models, persistent vector
 databases, authorization and RAG integration
 will be implemented in subsequent modules.
+
+## Statistics and Anomaly Detection
+
+NavyAI includes a reusable statistical analysis
+library implemented using pure Python.
+
+### Statistical Capabilities
+
+- Mean, median and mode
+- Population and sample variance
+- Standard deviation
+- Normal probability density
+- Z-score calculation
+- Statistical data validation
+
+### Transaction Anomaly Detection
+
+- Historical transaction baseline fitting
+- Configurable deviation thresholds
+- High and low anomaly detection
+- Zero-variance handling
+- Explainable evaluation results
+- Automated unit tests
+
+### Limitations
+
+The current implementation uses synthetic data
+and statistical rules. It does not classify
+transactions as fraudulent.
+
+Production use requires representative data,
+threshold calibration, model validation,
+monitoring and governance approval.
