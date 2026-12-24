@@ -74,6 +74,21 @@ jobs:
       - name: Run vector retrieval smoke test
         run: python ai-service/retrieval_demo.py
 
+      - name: Run vector retrieval smoke test
+        run: python ai-service/retrieval_demo.py
+
+      - name: Run statistics smoke test
+        run: python ai-service/statistics_demo.py
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: navy-ai-test-reports
+          path: reports/
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v4
