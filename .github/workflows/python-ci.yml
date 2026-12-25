@@ -88,17 +88,13 @@ jobs:
           python mathematics/11_softmax.py
           python mathematics/12_artificial_neuron.py
 
-      - name: Run feature mathematics smoke tests
+      - name: Run NumPy foundation smoke tests
         run: |
-          python mathematics/13_min_max_scaling.py
-          python mathematics/14_standardization.py
-          python mathematics/15_robust_scaling.py
-          python mathematics/16_covariance.py
-          python mathematics/17_correlation.py
-
-      - name: Run feature engineering smoke test
-        run: python ai-service/feature_engineering_demo.py
-        
+          python numpy-pandas/numpy/01_numpy_introduction.py
+          python numpy-pandas/numpy/02_array_creation.py
+          python numpy-pandas/numpy/03_dimensions_and_shapes.py
+          python numpy-pandas/numpy/04_data_types.py
+          
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v4

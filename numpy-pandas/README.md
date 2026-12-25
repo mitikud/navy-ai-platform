@@ -1,0 +1,32 @@
+# AI-106 — NumPy and Pandas
+
+## Objective
+
+Build foundational numerical computing and
+data processing skills for AI engineering.
+
+## NumPy Foundations
+
+- NumPy introduction
+- Array creation
+- Multidimensional arrays
+- Shape and dimensions
+- Memory representation
+- Strides
+- Numerical data types
+- Vector operations
+- Matrix multiplication
+- Statistical operations
+
+## Project Integration
+
+Reusable NumPy numerical engine implemented
+inside the navy_ai package.
+
+## Quality Assurance
+
+- Pytest unit tests
+- Ruff static analysis
+- Python syntax validation
+- GitHub Actions smoke tests
+- Code coverage reporting
