@@ -231,3 +231,41 @@ transactions as fraudulent.
 Production use requires representative data,
 threshold calibration, model validation,
 monitoring and governance approval.
+
+## Feature Engineering
+
+NavyAI provides a reusable feature engineering
+pipeline implemented using pure Python.
+
+### Supported Capabilities
+
+- Min-Max normalization
+- Standardization
+- Robust scaling
+- Percentile calculation
+- Population and sample covariance
+- Pearson correlation
+- Correlation matrices
+- Configurable feature preprocessing
+- Fit and transform separation
+- Inverse transformations
+- Feature matrix generation
+- Input validation
+- Automated regression tests
+
+### Design Principles
+
+- Prevent preprocessing data leakage
+- Preserve feature ordering
+- Reuse fitted transformation parameters
+- Support extensible scaling strategies
+- Validate numerical inputs
+
+### Limitations
+
+The current implementation is educational
+and operates on in-memory numerical datasets.
+
+Production use requires additional validation,
+scalable data processing, persistence of fitted
+parameters, model governance and monitoring.
