@@ -24,7 +24,13 @@ def standardize(
         (value - average) / std
         for value in values
     ]
+def inverse_standardize(
+    value: float,
+    average: float,
+    std: float
+) -> float:
 
+    return value * std + average
 
 if __name__ == "__main__":
 
