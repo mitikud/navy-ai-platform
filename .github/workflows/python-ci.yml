@@ -53,11 +53,11 @@ jobs:
 
       - name: Static code analysis
         run: |
-          python -m ruff check ai-service mathematics machine-learning
+          python -m ruff check ai-service mathematics machine-learning numpy-pandas
 
       - name: Validate Python syntax
         run: |
-          python -m compileall -q ai-service mathematics machine-learning
+          python -m compileall -q ai-service mathematics machine-learning numpy-pandas
 
       - name: Create report directory
         run: mkdir -p reports
