@@ -42,3 +42,33 @@ inside the navy_ai package.
 - Copies and shared memory
 - Banking dataset manipulation engine
 - Automated unit and smoke testing
+
+## Advanced NumPy
+
+- Vectorization and broadcasting
+- Universal functions
+- Matrix multiplication
+- Linear algebra
+- Eigenvalues and eigenvectors
+- Principal Component Analysis
+- Statistical operations
+- Performance benchmarking
+
+## Vectorized AI Computing Engine
+
+- Batch embedding normalization
+- Cosine similarity matrices
+- Vectorized activation functions
+- Numerically stable softmax
+- Dense neural network forward propagation
+- Least-squares linear regression
+- Feature standardization
+- Batch document retrieval
+
+## Quality Assurance
+
+- Unit testing
+- Regression testing
+- Ruff static analysis
+- GitHub Actions smoke tests
+- Code coverage reporting

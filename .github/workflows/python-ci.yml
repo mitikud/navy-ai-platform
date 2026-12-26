@@ -88,6 +88,15 @@ jobs:
           python mathematics/11_softmax.py
           python mathematics/12_artificial_neuron.py
 
+      - name: Run vectorized AI engine smoke test
+        run: python ai-service/vectorized_engine_demo.py
+
+      - name: Run batch retrieval assignment
+        env:
+          PYTHONPATH: ${{ github.workspace }}/ai-service
+        run: |
+          python numpy-pandas/exercises/03_batch_retrieval_solution.py
+
       - name: Run NumPy foundation smoke tests
         run: |
           python numpy-pandas/numpy/01_numpy_introduction.py
@@ -99,8 +108,16 @@ jobs:
           python numpy-pandas/numpy/07_reshaping_and_transposing.py
           python numpy-pandas/numpy/08_stacking_and_splitting.py
           python numpy-pandas/numpy/09_copies_and_views.py
-      
-      - name: Run NumPy practical assignments
+          python numpy-pandas/numpy/10_vectorization.py
+          python numpy-pandas/numpy/11_broadcasting.py
+          python numpy-pandas/numpy/12_universal_functions.py
+          python numpy-pandas/numpy/13_matrix_operations.py
+          python numpy-pandas/numpy/14_linear_algebra.py
+          python numpy-pandas/numpy/15_eigenvalues_and_pca.py
+          python numpy-pandas/numpy/16_statistical_operations.py
+
+     
+          - name: Run NumPy practical assignments
         env:
           PYTHONPATH: ${{ github.workspace }}/ai-service
         run: |
