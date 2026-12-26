@@ -100,6 +100,13 @@ jobs:
           python numpy-pandas/numpy/08_stacking_and_splitting.py
           python numpy-pandas/numpy/09_copies_and_views.py
       
+      - name: Run NumPy practical assignments
+        env:
+          PYTHONPATH: ${{ github.workspace }}/ai-service
+        run: |
+          python numpy-pandas/exercises/01_array_manipulation_solution.py
+          python numpy-pandas/exercises/02_array_manipulation_engine_solution.py
+
       - name: Run array manipulation smoke test
         run: python ai-service/array_manipulation_demo.py
 
