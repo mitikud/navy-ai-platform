@@ -30,3 +30,15 @@ inside the navy_ai package.
 - Python syntax validation
 - GitHub Actions smoke tests
 - Code coverage reporting
+
+## NumPy Array Manipulation
+
+- Indexing and slicing
+- Boolean masking
+- Advanced integer indexing
+- Reshaping and transposing
+- Stacking and concatenation
+- Dataset splitting and batching
+- Copies and shared memory
+- Banking dataset manipulation engine
+- Automated unit and smoke testing

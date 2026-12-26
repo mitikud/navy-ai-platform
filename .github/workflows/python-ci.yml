@@ -94,7 +94,15 @@ jobs:
           python numpy-pandas/numpy/02_array_creation.py
           python numpy-pandas/numpy/03_dimensions_and_shapes.py
           python numpy-pandas/numpy/04_data_types.py
-          
+          python numpy-pandas/numpy/05_indexing_and_slicing.py
+          python numpy-pandas/numpy/06_boolean_and_fancy_indexing.py
+          python numpy-pandas/numpy/07_reshaping_and_transposing.py
+          python numpy-pandas/numpy/08_stacking_and_splitting.py
+          python numpy-pandas/numpy/09_copies_and_views.py
+      
+      - name: Run array manipulation smoke test
+        run: python ai-service/array_manipulation_demo.py
+
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v4
