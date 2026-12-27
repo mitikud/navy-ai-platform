@@ -145,6 +145,41 @@ jobs:
         run: |
           python numpy-pandas/exercises/04_synthetic_data_analysis_solution.py
 
+      - name: Run Pandas fundamentals smoke tests
+        run: |
+          python numpy-pandas/pandas/01_pandas_introduction.py
+          python numpy-pandas/pandas/02_series.py
+          python numpy-pandas/pandas/03_dataframe.py
+          python numpy-pandas/pandas/04_indexes.py
+          python numpy-pandas/pandas/05_data_types.py
+          python numpy-pandas/pandas/06_reading_data.py
+          python numpy-pandas/pandas/07_writing_data.py
+          python numpy-pandas/pandas/08_selecting_data.py
+          python numpy-pandas/pandas/09_filtering_data.py
+          python numpy-pandas/pandas/10_sorting_and_ranking.py
+          python numpy-pandas/pandas/11_column_operations.py
+          python numpy-pandas/pandas/12_data_exploration.py
+
+      - name: Run banking data processing demo
+        run: python ai-service/data_processing_demo.py
+
+      - name: Run Pandas practical assignment
+        run: |
+          python numpy-pandas/exercises/05_pandas_fundamentals_solution.py
+      - name: Run advanced Pandas smoke tests
+        run: |
+          python numpy-pandas/pandas/13_groupby_aggregation.py
+          python numpy-pandas/pandas/14_merging_and_joins.py
+          python numpy-pandas/pandas/15_concatenation.py
+          python numpy-pandas/pandas/16_pivot_and_crosstab.py
+          python numpy-pandas/pandas/17_apply_map_transform.py
+
+      - name: Run customer aggregation demo
+        run: python ai-service/customer_aggregation_demo.py
+
+      - name: Run advanced Pandas assignment
+        run: |
+          python numpy-pandas/exercises/06_advanced_pandas_solution.py
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v4

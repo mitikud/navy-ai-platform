@@ -116,3 +116,62 @@ From the repository root:
 Generated files are stored in:
 
     data/raw/synthetic/
+
+
+## Pandas Fundamentals
+
+- Series and DataFrames
+- Index alignment
+- Label and positional indexing
+- Nullable data types
+- Categorical memory optimization
+- CSV and JSON ingestion
+- Chunk-based data processing
+- Boolean filtering
+- Sorting and ranking
+- Column transformations
+- Exploratory data analysis
+
+## Banking Data Explorer
+
+Reusable components for:
+
+- Banking dataset ingestion
+- Required column validation
+- Dataset profiling
+- Missing value detection
+- Duplicate detection
+- Transaction filtering
+- Transaction statistics
+- Time-based feature engineering
+- JSON profile export
+
+All datasets are synthetic and intended for education.
+
+## Advanced Pandas - Part 1
+
+- GroupBy and split-apply-combine
+- Named aggregation
+- Multi-column grouping
+- SQL-style joins
+- Join cardinality validation
+- Referential integrity
+- Vertical and horizontal concatenation
+- Pivot tables
+- Cross-tabulation
+- Apply, map and transform
+- Customer-level behavioral aggregation
+- Financial reconciliation
+- Stable feature schemas
+- Future data leakage awareness
+
+## Customer Aggregation Engine
+
+Components:
+
+- DatasetIntegrationService
+- CustomerAggregationEngine
+
+The generated behavioral snapshot is intended
+for retrospective analytics and educational use.
+It is not yet a point-in-time training dataset.
