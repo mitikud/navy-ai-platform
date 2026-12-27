@@ -72,3 +72,47 @@ inside the navy_ai package.
 - Ruff static analysis
 - GitHub Actions smoke tests
 - Code coverage reporting
+
+## Random Number Generation
+
+- Modern NumPy Generator API
+- Random seeds and reproducibility
+- Independent random streams
+- Uniform distributions
+- Normal and lognormal distributions
+- Bernoulli and binomial distributions
+- Poisson distributions
+- Weighted random sampling
+- Training, validation, and testing splits
+- Memory optimization and numerical precision
+
+## Synthetic Banking Data Generator
+
+The generator creates fictional customer and transaction
+datasets for AI development and testing.
+
+Features:
+
+- Configurable dataset sizes
+- Reproducible generation
+- Synthetic fraud labels
+- Simulated behavioral features
+- Missing values
+- Duplicate transactions
+- Statistical anomalies
+- CSV export
+- Dataset provenance metadata
+- Automated unit testing
+
+The generated data does not represent actual customers
+or actual financial institution fraud patterns.
+
+## Generate datasets
+
+From the repository root:
+
+    python ai-service/synthetic_data_demo.py
+
+Generated files are stored in:
+
+    data/raw/synthetic/

@@ -127,6 +127,24 @@ jobs:
       - name: Run array manipulation smoke test
         run: python ai-service/array_manipulation_demo.py
 
+      - name: Run NumPy random generation smoke tests
+        run: |
+          python numpy-pandas/numpy/18_random_numbers.py
+          python numpy-pandas/numpy/19_random_seed.py
+          python numpy-pandas/numpy/20_probability_distributions.py
+          python numpy-pandas/numpy/21_binomial_and_poisson.py
+          python numpy-pandas/numpy/22_sampling_and_shuffling.py
+          python numpy-pandas/numpy/23_memory_optimization.py
+
+      - name: Run synthetic banking data generator
+        run: python ai-service/synthetic_data_demo.py
+
+      - name: Run synthetic data analysis assignment
+        env:
+          PYTHONPATH: ${{ github.workspace }}/ai-service
+        run: |
+          python numpy-pandas/exercises/04_synthetic_data_analysis_solution.py
+
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v4

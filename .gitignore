@@ -60,3 +60,6 @@ reports/
 coverage.xml
 .coverage
 htmlcov/
+
+# Generated synthetic datasets
+data/raw/synthetic/
