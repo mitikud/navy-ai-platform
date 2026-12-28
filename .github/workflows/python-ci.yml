@@ -53,11 +53,11 @@ jobs:
 
       - name: Static code analysis
         run: |
-          python -m ruff check ai-service mathematics machine-learning numpy-pandas
+          python -m ruff check ai-service mathematics machine-learning numpy-pandas data-preprocessing
 
       - name: Validate Python syntax
         run: |
-          python -m compileall -q ai-service mathematics machine-learning numpy-pandas
+          python -m compileall -q ai-service mathematics machine-learning numpy-pandas data-preprocessing
 
       - name: Create report directory
         run: mkdir -p reports
@@ -200,7 +200,9 @@ jobs:
 
       - name: Run customer aggregation demo
         run: python ai-service/customer_aggregation_demo.py
-
+      - name: Compile Python source
+        run: |
+          python -m compileall -q ai-service mathematics machine-learning numpy-pandas data-preprocessing
       - name: Run advanced Pandas assignment
         run: |
           python numpy-pandas/exercises/06_advanced_pandas_solution.py
@@ -212,7 +214,9 @@ jobs:
           path: reports/
           if-no-files-found: warn
           retention-days: 14
-
+      - name: Run Ruff
+        run: |
+          python -m ruff check ai-service mathematics machine-learning numpy-pandas data-preprocessing
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v4
