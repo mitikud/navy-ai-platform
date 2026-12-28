@@ -1,0 +1,50 @@
+import numpy as np
+
+from navy_ai.array_manipulation import (
+    filter_rows,
+    select_features,
+    create_batches
+)
+
+
+def main() -> None:
+
+    dataset = np.array([
+        [25, 45000, 650, 1000],
+        [35, 75000, 720, 5000],
+        [45, 95000, 780, 9000],
+        [55, 120000, 800, 15000],
+        [30, 60000, 690, 3000]
+    ])
+
+    # Exercise 1
+    print(filter_rows(dataset, 1, 70000))
+
+    # Exercise 2
+    customers = filter_rows(dataset, 2, 700)
+
+    if customers.shape[0] > 0:
+        customers = filter_rows(customers, 3, 5000)
+
+    print(customers)
+
+    # Exercise 3
+    print(select_features(dataset, [1, 2]))
+
+    # Exercise 4
+    batches = create_batches(dataset, 2)
+
+    for batch in batches:
+        print(batch)
+
+    # Exercise 5
+    batches[0][0, 0] = 999
+
+    assert dataset[0, 0] == 25
+
+    # Exercise 6
+    print(dataset.T)
+
+
+if __name__ == "__main__":
+    main()

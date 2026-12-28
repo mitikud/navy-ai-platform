@@ -53,11 +53,11 @@ jobs:
 
       - name: Static code analysis
         run: |
-          python -m ruff check ai-service mathematics machine-learning
+          python -m ruff check ai-service mathematics machine-learning numpy-pandas
 
       - name: Validate Python syntax
         run: |
-          python -m compileall -q ai-service mathematics machine-learning
+          python -m compileall -q ai-service mathematics machine-learning numpy-pandas
 
       - name: Create report directory
         run: mkdir -p reports
@@ -88,17 +88,122 @@ jobs:
           python mathematics/11_softmax.py
           python mathematics/12_artificial_neuron.py
 
-      - name: Run feature mathematics smoke tests
-        run: |
-          python mathematics/13_min_max_scaling.py
-          python mathematics/14_standardization.py
-          python mathematics/15_robust_scaling.py
-          python mathematics/16_covariance.py
-          python mathematics/17_correlation.py
+      - name: Run vectorized AI engine smoke test
+        run: python ai-service/vectorized_engine_demo.py
 
-      - name: Run feature engineering smoke test
-        run: python ai-service/feature_engineering_demo.py
-        
+      - name: Run batch retrieval assignment
+        env:
+          PYTHONPATH: ${{ github.workspace }}/ai-service
+        run: |
+          python numpy-pandas/exercises/03_batch_retrieval_solution.py
+
+      - name: Run NumPy foundation smoke tests
+        run: |
+          python numpy-pandas/numpy/01_numpy_introduction.py
+          python numpy-pandas/numpy/02_array_creation.py
+          python numpy-pandas/numpy/03_dimensions_and_shapes.py
+          python numpy-pandas/numpy/04_data_types.py
+          python numpy-pandas/numpy/05_indexing_and_slicing.py
+          python numpy-pandas/numpy/06_boolean_and_fancy_indexing.py
+          python numpy-pandas/numpy/07_reshaping_and_transposing.py
+          python numpy-pandas/numpy/08_stacking_and_splitting.py
+          python numpy-pandas/numpy/09_copies_and_views.py
+          python numpy-pandas/numpy/10_vectorization.py
+          python numpy-pandas/numpy/11_broadcasting.py
+          python numpy-pandas/numpy/12_universal_functions.py
+          python numpy-pandas/numpy/13_matrix_operations.py
+          python numpy-pandas/numpy/14_linear_algebra.py
+          python numpy-pandas/numpy/15_eigenvalues_and_pca.py
+          python numpy-pandas/numpy/16_statistical_operations.py
+
+     
+          - name: Run NumPy practical assignments
+        env:
+          PYTHONPATH: ${{ github.workspace }}/ai-service
+        run: |
+          python numpy-pandas/exercises/01_array_manipulation_solution.py
+          python numpy-pandas/exercises/02_array_manipulation_engine_solution.py
+
+      - name: Run array manipulation smoke test
+        run: python ai-service/array_manipulation_demo.py
+
+      - name: Run NumPy random generation smoke tests
+        run: |
+          python numpy-pandas/numpy/18_random_numbers.py
+          python numpy-pandas/numpy/19_random_seed.py
+          python numpy-pandas/numpy/20_probability_distributions.py
+          python numpy-pandas/numpy/21_binomial_and_poisson.py
+          python numpy-pandas/numpy/22_sampling_and_shuffling.py
+          python numpy-pandas/numpy/23_memory_optimization.py
+
+      - name: Run synthetic banking data generator
+        run: python ai-service/synthetic_data_demo.py
+
+      - name: Run synthetic data analysis assignment
+        env:
+          PYTHONPATH: ${{ github.workspace }}/ai-service
+        run: |
+          python numpy-pandas/exercises/04_synthetic_data_analysis_solution.py
+
+      - name: Run Pandas fundamentals smoke tests
+        run: |
+          python numpy-pandas/pandas/01_pandas_introduction.py
+          python numpy-pandas/pandas/02_series.py
+          python numpy-pandas/pandas/03_dataframe.py
+          python numpy-pandas/pandas/04_indexes.py
+          python numpy-pandas/pandas/05_data_types.py
+          python numpy-pandas/pandas/06_reading_data.py
+          python numpy-pandas/pandas/07_writing_data.py
+          python numpy-pandas/pandas/08_selecting_data.py
+          python numpy-pandas/pandas/09_filtering_data.py
+          python numpy-pandas/pandas/10_sorting_and_ranking.py
+          python numpy-pandas/pandas/11_column_operations.py
+          python numpy-pandas/pandas/12_data_exploration.py
+
+      - name: Run banking data processing demo
+        run: python ai-service/data_processing_demo.py
+
+      - name: Run Pandas practical assignment
+        run: |
+          python numpy-pandas/exercises/05_pandas_fundamentals_solution.py
+      - name: Run advanced Pandas smoke tests
+        run: |
+          python numpy-pandas/pandas/13_groupby_aggregation.py
+          python numpy-pandas/pandas/14_merging_and_joins.py
+          python numpy-pandas/pandas/15_concatenation.py
+          python numpy-pandas/pandas/16_pivot_and_crosstab.py
+          python numpy-pandas/pandas/17_apply_map_transform.py
+
+      - name: Run Pandas time-series smoke tests
+        run: |
+          python numpy-pandas/pandas/18_datetime_processing.py
+          python numpy-pandas/pandas/19_resampling.py
+          python numpy-pandas/pandas/20_shift_lag_difference.py
+          python numpy-pandas/pandas/21_rolling_windows.py
+          python numpy-pandas/pandas/22_expanding_windows.py
+          python numpy-pandas/pandas/23_exponential_moving_average.py
+          python numpy-pandas/pandas/24_transaction_velocity.py
+
+      - name: Run Pandas performance benchmark
+        run: |
+          python numpy-pandas/pandas/25_performance_benchmark.py
+
+      - name: Run temporal feature engine demo
+        run: |
+          python ai-service/temporal_features_demo.py
+
+      - name: Run temporal feature assignment
+        env:
+          PYTHONPATH: ${{ github.workspace }}/ai-service
+        run: |
+          python numpy-pandas/exercises/07_temporal_features_solution.py
+
+      - name: Run customer aggregation demo
+        run: python ai-service/customer_aggregation_demo.py
+
+      - name: Run advanced Pandas assignment
+        run: |
+          python numpy-pandas/exercises/06_advanced_pandas_solution.py
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v4
