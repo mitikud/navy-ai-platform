@@ -175,3 +175,35 @@ Components:
 The generated behavioral snapshot is intended
 for retrospective analytics and educational use.
 It is not yet a point-in-time training dataset.
+
+## Advanced Pandas - Time-Series Processing
+
+Topics:
+
+- Datetime conversion and UTC normalization
+- Time-series resampling
+- Shift and lag features
+- Transaction amount differences
+- Rolling windows
+- Expanding windows
+- Exponentially weighted moving averages
+- Transaction velocity
+- Historical behavioral deviations
+- Point-in-time feature engineering
+- Future data leakage prevention
+- Pandas performance benchmarking
+
+## Temporal Feature Engine
+
+The TemporalFeatureEngine generates 19 historical
+and behavioral features for each transaction.
+
+Historical calculations exclude the current
+transaction and future transactions.
+
+The current implementation assumes that earlier
+events are available at prediction time and that
+timestamps are unique within each customer.
+
+All datasets are synthetic and intended for
+educational use.
