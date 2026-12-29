@@ -198,6 +198,26 @@ jobs:
         run: |
           python numpy-pandas/exercises/07_temporal_features_solution.py
 
+      - name: Run outlier detection smoke tests
+        run: |
+          python data-preprocessing/fundamentals/03_zscore_outliers.py
+          python data-preprocessing/fundamentals/04_iqr_outliers.py
+          python data-preprocessing/fundamentals/05_percentile_clipping.py
+          python data-preprocessing/fundamentals/06_winsorization.py
+          python data-preprocessing/fundamentals/07_isolation_forest.py
+          python data-preprocessing/fundamentals/08_local_outlier_factor.py
+          python data-preprocessing/fundamentals/09_multivariate_anomalies.py
+
+      - name: Run outlier detection demo
+        run: |
+          python ai-service/outlier_detection_demo.py
+
+      - name: Run outlier detection assignment
+        env:
+          PYTHONPATH: ${{ github.workspace }}/ai-service
+        run: |
+          python data-preprocessing/exercises/01_outlier_detection_solution.py
+
       - name: Run customer aggregation demo
         run: python ai-service/customer_aggregation_demo.py
       - name: Compile Python source
