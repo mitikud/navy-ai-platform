@@ -48,3 +48,39 @@ OutlierHandler:
 - Optional feature clipping
 - Data quality reporting
 - Automated unit testing
+
+## Part 3 - Categorical Encoding
+
+- Nominal and ordinal variables
+- Label encoding
+- One-hot encoding
+- Dummy variable encoding
+- Ordinal encoding
+- Frequency encoding
+- Target encoding and smoothing
+- High-cardinality features
+- Feature hashing
+- Missing and unknown categories
+- Data leakage prevention
+
+## Enterprise Components
+
+CategoricalEncoder:
+
+- Configurable encoding strategies
+- Training-only category learning
+- Stable numerical feature schema
+- Explicit unknown category handling
+- Missing category handling
+- Categorical data quality reporting
+- Automated unit testing
+
+## Practical Assignment
+
+Banking categorical feature preparation:
+
+- Customer and transaction integration
+- Chronological dataset splitting
+- Categorical feature transformation
+- Target separation
+- CSV feature export
