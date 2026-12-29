@@ -84,3 +84,44 @@ Banking categorical feature preparation:
 - Categorical feature transformation
 - Target separation
 - CSV feature export
+
+## Part 4 - Advanced Feature Scaling
+
+### Mathematical Concepts
+
+- Standardization
+- Min-max scaling
+- Robust scaling
+- Maximum absolute scaling
+- L1 normalization
+- L2 normalization
+- Logarithmic transformation
+- Box-Cox transformation
+- Yeo-Johnson transformation
+- Quantile transformation
+- Power transformation
+
+### Enterprise Components
+
+FeatureTransformer:
+
+- Configurable transformation strategies
+- Training-only parameter estimation
+- Numerical schema validation
+- Transformation domain validation
+- Stable feature ordering
+- Supported inverse transformations
+- Transformation reporting
+- Automated unit testing
+
+### Practical Assignment
+
+Banking numerical feature preparation:
+
+- Chronological training/validation/test split
+- Numerical feature transformation
+- Binary feature preservation
+- Target separation
+- Transaction identity preservation
+- CSV feature export
+- Transformation reports

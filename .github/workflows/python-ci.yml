@@ -258,6 +258,31 @@ jobs:
           path: reports/
           if-no-files-found: warn
           retention-days: 14
+
+      - name: Run feature scaling smoke tests
+        run: |
+          python data-preprocessing/scaling/01_scaling_introduction.py
+          python data-preprocessing/scaling/02_standard_scaler.py
+          python data-preprocessing/scaling/03_min_max_scaler.py
+          python data-preprocessing/scaling/04_robust_scaler.py
+          python data-preprocessing/scaling/05_max_abs_scaler.py
+          python data-preprocessing/scaling/06_normalization.py
+          python data-preprocessing/scaling/07_log_transformation.py
+          python data-preprocessing/scaling/08_box_cox.py
+          python data-preprocessing/scaling/09_yeo_johnson.py
+          python data-preprocessing/scaling/10_quantile_transformer.py
+          python data-preprocessing/scaling/11_power_transformer.py
+
+      - name: Run feature transformation demo
+        run: |
+          python ai-service/feature_transformation_demo.py
+
+      - name: Run feature scaling assignment
+        env:
+          PYTHONPATH: ${{ github.workspace }}/ai-service
+        run: |
+          python data-preprocessing/exercises/03_feature_scaling_solution.py
+
       - name: Run Ruff
         run: |
           python -m ruff check ai-service mathematics machine-learning numpy-pandas data-preprocessing
