@@ -218,6 +218,30 @@ jobs:
         run: |
           python data-preprocessing/exercises/01_outlier_detection_solution.py
 
+      - name: Run categorical encoding smoke tests
+        run: |
+          python data-preprocessing/encoding/01_categorical_variables.py
+          python data-preprocessing/encoding/02_label_encoding.py
+          python data-preprocessing/encoding/03_one_hot_pandas.py
+          python data-preprocessing/encoding/04_one_hot_sklearn.py
+          python data-preprocessing/encoding/05_dummy_encoding.py
+          python data-preprocessing/encoding/06_ordinal_encoding.py
+          python data-preprocessing/encoding/07_frequency_encoding.py
+          python data-preprocessing/encoding/08_target_encoding.py
+          python data-preprocessing/encoding/09_high_cardinality.py
+          python data-preprocessing/encoding/10_unknown_categories.py
+
+      - name: Run categorical encoding demo
+        run: |
+          python ai-service/categorical_encoding_demo.py
+
+      - name: Run categorical encoding assignment
+        env:
+          PYTHONPATH: ${{ github.workspace }}/ai-service
+        run: |
+          python data-preprocessing/exercises/02_categorical_encoding_solution.py
+
+
       - name: Run customer aggregation demo
         run: python ai-service/customer_aggregation_demo.py
       - name: Compile Python source
