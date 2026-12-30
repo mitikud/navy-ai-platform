@@ -125,3 +125,55 @@ Banking numerical feature preparation:
 - Transaction identity preservation
 - CSV feature export
 - Transformation reports
+
+## Part 5 - Feature Selection and Dimensionality Reduction
+
+### Statistical Feature Selection
+
+- Variance threshold
+- Pearson correlation
+- Multicollinearity and VIF
+- Chi-square
+- ANOVA F-test
+- Mutual information
+
+### Model-Based Feature Selection
+
+- Recursive Feature Elimination
+- L1 regularization
+- Random Forest feature importance
+
+### Dimensionality Reduction
+
+- Principal Component Analysis
+- Singular Value Decomposition
+- Explained variance
+- Matrix reconstruction
+
+### Enterprise Components
+
+FeatureSelector:
+
+- Configurable selection strategies
+- Training-only feature selection
+- Numerical schema validation
+- Binary target validation
+- Feature ranking and selection reports
+- Stable feature ordering
+
+DimensionalityReducer:
+
+- PCA and TruncatedSVD
+- Optional standardization
+- Explained variance reports
+- Component weight reports
+- Approximate inverse transformation
+
+### Practical Assignment
+
+- Reuse chronological dataset partitions
+- Select three numerical features
+- Generate two principal components
+- Preserve transaction identifiers
+- Export selected and reduced datasets
+- Prevent evaluation data leakage

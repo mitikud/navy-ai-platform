@@ -117,8 +117,8 @@ jobs:
           python numpy-pandas/numpy/16_statistical_operations.py
 
      
-          - name: Run NumPy practical assignments
-        env:
+        - name: Run NumPy practical assignments
+        `env:
           PYTHONPATH: ${{ github.workspace }}/ai-service
         run: |
           python numpy-pandas/exercises/01_array_manipulation_solution.py
@@ -282,6 +282,31 @@ jobs:
           PYTHONPATH: ${{ github.workspace }}/ai-service
         run: |
           python data-preprocessing/exercises/03_feature_scaling_solution.py
+
+      - name: Run feature selection smoke tests
+        run: |
+          python data-preprocessing/selection/01_feature_selection.py
+          python data-preprocessing/selection/02_variance_threshold.py
+          python data-preprocessing/selection/03_correlation_selection.py
+          python data-preprocessing/selection/04_multicollinearity_vif.py
+          python data-preprocessing/selection/05_chi_square.py
+          python data-preprocessing/selection/06_anova_f_test.py
+          python data-preprocessing/selection/07_mutual_information.py
+          python data-preprocessing/selection/08_recursive_feature_elimination.py
+          python data-preprocessing/selection/09_l1_regularization.py
+          python data-preprocessing/selection/10_tree_feature_importance.py
+          python data-preprocessing/selection/11_principal_component_analysis.py
+          python data-preprocessing/selection/12_singular_value_decomposition.py
+
+      - name: Run feature selection enterprise demo
+        run: |
+          python ai-service/feature_selection_demo.py
+
+      - name: Run feature selection assignment
+        env:
+          PYTHONPATH: ${{ github.workspace }}/ai-service
+        run: |
+          python data-preprocessing/exercises/04_feature_selection_solution.py
 
       - name: Run Ruff
         run: |
