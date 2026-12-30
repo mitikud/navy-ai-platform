@@ -63,3 +63,17 @@ htmlcov/
 
 # Generated synthetic datasets
 data/raw/synthetic/
+
+# Generated preprocessing artifacts
+artifacts/preprocessing/
+
+# Generated enterprise datasets
+data/processed/
+
+# Temporary repair backups
+*.py.bak
+
+# Serialized ML objects
+*.joblib
+*.pkl
+*.pickle
