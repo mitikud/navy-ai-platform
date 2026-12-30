@@ -177,3 +177,48 @@ DimensionalityReducer:
 - Preserve transaction identifiers
 - Export selected and reduced datasets
 - Prevent evaluation data leakage
+
+## Part 6 - Enterprise Preprocessing Pipeline
+
+### Architecture
+
+- Input schema validation
+- Numerical median imputation
+- IQR-based outlier flagging
+- Categorical one-hot encoding
+- Logarithmic and robust feature transformations
+- Configurable feature selection
+- Optional PCA or SVD
+
+### Training and Inference
+
+- Fit exclusively on training observations
+- Reuse fitted state during inference
+- Preserve feature ordering
+- Preserve transaction identifiers
+- Validate binary and categorical features
+- Prevent accidental target inclusion
+
+### Pipeline Persistence
+
+- Joblib serialization
+- Versioned artifact directories
+- SHA-256 integrity checks
+- Runtime dependency metadata
+- Input and output schema metadata
+- Trusted artifact loading
+
+### Testing
+
+- Transformer unit tests
+- Pipeline integration tests
+- Serialization round-trip tests
+- Data leakage prevention tests
+- Artifact corruption tests
+- Scikit-learn compatibility tests
+
+### Enterprise Assignment
+
+Generate chronological training, validation and testing
+datasets using a single fitted preprocessing pipeline.
+Export audit reports and versioned pipeline artifacts.

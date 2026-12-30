@@ -307,7 +307,26 @@ jobs:
           PYTHONPATH: ${{ github.workspace }}/ai-service
         run: |
           python data-preprocessing/exercises/04_feature_selection_solution.py
+      - name: Run preprocessing pipeline fundamentals
+        run: |
+          python data-preprocessing/pipeline/01_sklearn_pipeline.py
+          python data-preprocessing/pipeline/02_column_transformer.py
+          python data-preprocessing/pipeline/03_custom_transformer.py
 
+      - name: Run enterprise preprocessing demo
+        run: |
+          python ai-service/preprocessing_pipeline_demo.py
+
+      - name: Run enterprise preprocessing assignment
+        env:
+          PYTHONPATH: ${{ github.workspace }}/ai-service
+        run: |
+          python data-preprocessing/exercises/05_enterprise_pipeline_solution.py
+
+      - name: Verify generated pipeline artifacts
+        run: |
+          python -c "from pathlib import Path; assert list(Path('artifacts/preprocessing').rglob('pipeline.joblib')), 'Missing pipeline artifact'"
+          python -c "from pathlib import Path; assert list(Path('data/processed/enterprise').rglob('run_metadata.json')), 'Missing run metadata'"
       - name: Run Ruff
         run: |
           python -m ruff check ai-service mathematics machine-learning numpy-pandas data-preprocessing

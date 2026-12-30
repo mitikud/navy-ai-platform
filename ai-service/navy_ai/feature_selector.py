@@ -1,6 +1,8 @@
 import numpy as np
 import pandas as pd
-
+from navy_ai.sklearn_compat import (
+    create_l1_logistic_regression
+)
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.feature_selection import (
     RFE,
@@ -314,13 +316,21 @@ class FeatureSelector:
 
             scaled = StandardScaler().fit_transform(values)
 
-            model = LogisticRegression(
-                l1_ratio=1.0,
-                solver="saga",
-                alpha=1.0 / self.config.regularization_c,
-                max_iter=10000,
-                tol=1e-4,
-                random_state=self.config.random_state
+            # model = LogisticRegression(
+            #     l1_ratio=1.0,
+            #     solver="saga",
+            #     alpha=1.0 / self.config.regularization_c,
+            #     max_iter=10000,
+            #     tol=1e-4,
+            #     random_state=self.config.random_state
+            # )
+            model = create_l1_logistic_regression(
+                regularization_c=(
+                    self.config.regularization_c
+                ),
+                random_state=(
+                    self.config.random_state
+                )
             )
 
             model.fit(scaled, target)

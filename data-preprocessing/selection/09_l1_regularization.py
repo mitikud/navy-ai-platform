@@ -1,9 +1,11 @@
 import numpy as np
 import pandas as pd
-
+from navy_ai.sklearn_compat import (
+    create_l1_logistic_regression
+)
 from sklearn.datasets import make_classification
 from sklearn.feature_selection import SelectFromModel
-from sklearn.linear_model import LogisticRegression
+# from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 
 
@@ -19,12 +21,17 @@ def main() -> None:
 
     X_scaled = StandardScaler().fit_transform(X)
 
-    model = LogisticRegression(
-        l1_ratio=1.0,
-        solver="saga",
-        C=0.1,
-        max_iter=10000,
-        tol=1e-4,
+    # model = LogisticRegression(
+    # l1_ratio=1.0,
+    # solver="saga",
+    # alpha=10.0,
+    # max_iter=10000,
+    # tol=1e-4,
+    # random_state=42
+    # )
+
+    model = create_l1_logistic_regression(
+        regularization_c=0.1,
         random_state=42
     )
 
