@@ -53,11 +53,11 @@ jobs:
 
       - name: Static code analysis
         run: |
-          python -m ruff check ai-service mathematics machine-learning numpy-pandas
+          python -m ruff check ai-service mathematics machine-learning numpy-pandas data-preprocessing
 
       - name: Validate Python syntax
         run: |
-          python -m compileall -q ai-service mathematics machine-learning numpy-pandas
+          python -m compileall -q ai-service mathematics machine-learning numpy-pandas data-preprocessing
 
       - name: Create report directory
         run: mkdir -p reports
@@ -117,8 +117,8 @@ jobs:
           python numpy-pandas/numpy/16_statistical_operations.py
 
      
-          - name: Run NumPy practical assignments
-        env:
+        - name: Run NumPy practical assignments
+        `env:
           PYTHONPATH: ${{ github.workspace }}/ai-service
         run: |
           python numpy-pandas/exercises/01_array_manipulation_solution.py
@@ -198,9 +198,55 @@ jobs:
         run: |
           python numpy-pandas/exercises/07_temporal_features_solution.py
 
+      - name: Run outlier detection smoke tests
+        run: |
+          python data-preprocessing/fundamentals/03_zscore_outliers.py
+          python data-preprocessing/fundamentals/04_iqr_outliers.py
+          python data-preprocessing/fundamentals/05_percentile_clipping.py
+          python data-preprocessing/fundamentals/06_winsorization.py
+          python data-preprocessing/fundamentals/07_isolation_forest.py
+          python data-preprocessing/fundamentals/08_local_outlier_factor.py
+          python data-preprocessing/fundamentals/09_multivariate_anomalies.py
+
+      - name: Run outlier detection demo
+        run: |
+          python ai-service/outlier_detection_demo.py
+
+      - name: Run outlier detection assignment
+        env:
+          PYTHONPATH: ${{ github.workspace }}/ai-service
+        run: |
+          python data-preprocessing/exercises/01_outlier_detection_solution.py
+
+      - name: Run categorical encoding smoke tests
+        run: |
+          python data-preprocessing/encoding/01_categorical_variables.py
+          python data-preprocessing/encoding/02_label_encoding.py
+          python data-preprocessing/encoding/03_one_hot_pandas.py
+          python data-preprocessing/encoding/04_one_hot_sklearn.py
+          python data-preprocessing/encoding/05_dummy_encoding.py
+          python data-preprocessing/encoding/06_ordinal_encoding.py
+          python data-preprocessing/encoding/07_frequency_encoding.py
+          python data-preprocessing/encoding/08_target_encoding.py
+          python data-preprocessing/encoding/09_high_cardinality.py
+          python data-preprocessing/encoding/10_unknown_categories.py
+
+      - name: Run categorical encoding demo
+        run: |
+          python ai-service/categorical_encoding_demo.py
+
+      - name: Run categorical encoding assignment
+        env:
+          PYTHONPATH: ${{ github.workspace }}/ai-service
+        run: |
+          python data-preprocessing/exercises/02_categorical_encoding_solution.py
+
+
       - name: Run customer aggregation demo
         run: python ai-service/customer_aggregation_demo.py
-
+      - name: Compile Python source
+        run: |
+          python -m compileall -q ai-service mathematics machine-learning numpy-pandas data-preprocessing
       - name: Run advanced Pandas assignment
         run: |
           python numpy-pandas/exercises/06_advanced_pandas_solution.py
@@ -213,6 +259,77 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+      - name: Run feature scaling smoke tests
+        run: |
+          python data-preprocessing/scaling/01_scaling_introduction.py
+          python data-preprocessing/scaling/02_standard_scaler.py
+          python data-preprocessing/scaling/03_min_max_scaler.py
+          python data-preprocessing/scaling/04_robust_scaler.py
+          python data-preprocessing/scaling/05_max_abs_scaler.py
+          python data-preprocessing/scaling/06_normalization.py
+          python data-preprocessing/scaling/07_log_transformation.py
+          python data-preprocessing/scaling/08_box_cox.py
+          python data-preprocessing/scaling/09_yeo_johnson.py
+          python data-preprocessing/scaling/10_quantile_transformer.py
+          python data-preprocessing/scaling/11_power_transformer.py
+
+      - name: Run feature transformation demo
+        run: |
+          python ai-service/feature_transformation_demo.py
+
+      - name: Run feature scaling assignment
+        env:
+          PYTHONPATH: ${{ github.workspace }}/ai-service
+        run: |
+          python data-preprocessing/exercises/03_feature_scaling_solution.py
+
+      - name: Run feature selection smoke tests
+        run: |
+          python data-preprocessing/selection/01_feature_selection.py
+          python data-preprocessing/selection/02_variance_threshold.py
+          python data-preprocessing/selection/03_correlation_selection.py
+          python data-preprocessing/selection/04_multicollinearity_vif.py
+          python data-preprocessing/selection/05_chi_square.py
+          python data-preprocessing/selection/06_anova_f_test.py
+          python data-preprocessing/selection/07_mutual_information.py
+          python data-preprocessing/selection/08_recursive_feature_elimination.py
+          python data-preprocessing/selection/09_l1_regularization.py
+          python data-preprocessing/selection/10_tree_feature_importance.py
+          python data-preprocessing/selection/11_principal_component_analysis.py
+          python data-preprocessing/selection/12_singular_value_decomposition.py
+
+      - name: Run feature selection enterprise demo
+        run: |
+          python ai-service/feature_selection_demo.py
+
+      - name: Run feature selection assignment
+        env:
+          PYTHONPATH: ${{ github.workspace }}/ai-service
+        run: |
+          python data-preprocessing/exercises/04_feature_selection_solution.py
+      - name: Run preprocessing pipeline fundamentals
+        run: |
+          python data-preprocessing/pipeline/01_sklearn_pipeline.py
+          python data-preprocessing/pipeline/02_column_transformer.py
+          python data-preprocessing/pipeline/03_custom_transformer.py
+
+      - name: Run enterprise preprocessing demo
+        run: |
+          python ai-service/preprocessing_pipeline_demo.py
+
+      - name: Run enterprise preprocessing assignment
+        env:
+          PYTHONPATH: ${{ github.workspace }}/ai-service
+        run: |
+          python data-preprocessing/exercises/05_enterprise_pipeline_solution.py
+
+      - name: Verify generated pipeline artifacts
+        run: |
+          python -c "from pathlib import Path; assert list(Path('artifacts/preprocessing').rglob('pipeline.joblib')), 'Missing pipeline artifact'"
+          python -c "from pathlib import Path; assert list(Path('data/processed/enterprise').rglob('run_metadata.json')), 'Missing run metadata'"
+      - name: Run Ruff
+        run: |
+          python -m ruff check ai-service mathematics machine-learning numpy-pandas data-preprocessing
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v4
