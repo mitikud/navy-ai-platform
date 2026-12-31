@@ -322,7 +322,36 @@ jobs:
           PYTHONPATH: ${{ github.workspace }}/ai-service
         run: |
           python data-preprocessing/exercises/05_enterprise_pipeline_solution.py
+      - name: Run machine learning fundamentals
+        run: |
+          python machine-learning/fundamentals/01_ml_introduction.py
+          python machine-learning/fundamentals/02_rules_vs_learning.py
+          python machine-learning/fundamentals/03_features_and_labels.py
+          python machine-learning/fundamentals/04_training_and_inference.py
+          python machine-learning/fundamentals/05_regression_vs_classification.py
+          python machine-learning/fundamentals/06_baseline_classification.py
+          python machine-learning/fundamentals/07_baseline_regression.py
+          python machine-learning/fundamentals/08_class_imbalance.py
 
+      - name: Run enterprise baseline demonstration
+        run: |
+          python ai-service/baseline_demo.py
+
+      - name: Run fraud baseline assignment
+        env:
+          PYTHONPATH: ${{ github.workspace }}/ai-service
+        run: |
+          RUN_DIR=$(find data/processed/enterprise -mindepth 1 -maxdepth 1 -type d | sort | tail -n 1)
+
+          test -n "$RUN_DIR"
+
+          python machine-learning/exercises/01_fraud_baseline_solution.py --dataset-dir "$RUN_DIR"
+
+          test -f "$RUN_DIR/baseline_evaluation/test_report.json"
+
+          mkdir -p reports/baseline
+
+          cp "$RUN_DIR"/baseline_evaluation/* reports/baseline/
       - name: Verify generated pipeline artifacts
         run: |
           python -c "from pathlib import Path; assert list(Path('artifacts/preprocessing').rglob('pipeline.joblib')), 'Missing pipeline artifact'"
