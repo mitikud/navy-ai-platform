@@ -42,3 +42,49 @@
 
 Establish fraud detection reference performance
 using the enterprise preprocessed banking datasets.
+
+## Part 2 - Hypothesis Functions and Loss Functions
+
+### Mathematical Foundations
+
+- Linear hypothesis functions
+- Model weights and biases
+- Parameters and hyperparameters
+- Nonlinear hypothesis functions
+- Sigmoid and softmax
+- Empirical risk minimization
+
+### Loss Functions
+
+- Mean absolute error
+- Mean squared error
+- Root mean squared error
+- Huber loss
+- Binary cross-entropy
+- Categorical cross-entropy
+- Numerically stable logit-based losses
+
+### Enterprise Components
+
+- HypothesisEngine
+- LossType
+- LossConfig
+- LossReport
+- LossFunctionEngine
+
+### Testing
+
+- Mathematical correctness
+- Input dimension validation
+- Probability validation
+- Numerical stability
+- Extreme logit handling
+- Comparison with scikit-learn
+
+### Enterprise Assignment
+
+Compare fraud probability prediction scenarios
+using binary cross-entropy and Brier score.
+
+Oracle scenarios are demonstrations only and
+must not be treated as deployable models.

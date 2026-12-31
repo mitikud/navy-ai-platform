@@ -336,7 +336,40 @@ jobs:
       - name: Run enterprise baseline demonstration
         run: |
           python ai-service/baseline_demo.py
+      - name: Run hypothesis function fundamentals
+        run: |
+          python machine-learning/hypothesis/01_hypothesis_function.py
+          python machine-learning/hypothesis/02_weights_and_biases.py
+          python machine-learning/hypothesis/03_parameters_hyperparameters.py
+          python machine-learning/hypothesis/04_linear_hypothesis.py
+          python machine-learning/hypothesis/05_nonlinear_hypothesis.py
 
+      - name: Run loss function fundamentals
+        run: |
+          python machine-learning/loss-functions/01_absolute_error.py
+          python machine-learning/loss-functions/02_squared_error.py
+          python machine-learning/loss-functions/03_huber_loss.py
+          python machine-learning/loss-functions/04_binary_cross_entropy.py
+          python machine-learning/loss-functions/05_categorical_cross_entropy.py
+          python machine-learning/loss-functions/06_empirical_risk.py
+
+      - name: Run enterprise loss function demonstration
+        run: |
+          python ai-service/loss_function_demo.py
+
+      - name: Run fraud loss analysis assignment
+        env:
+          PYTHONPATH: ${{ github.workspace }}/ai-service
+        run: |
+          RUN_DIR=$(find data/processed/enterprise -mindepth 1 -maxdepth 1 -type d | sort | tail -n 1)
+
+          test -n "$RUN_DIR"
+
+          python machine-learning/exercises/02_loss_function_solution.py --dataset-dir "$RUN_DIR"
+
+          mkdir -p reports/loss-analysis
+
+          cp "$RUN_DIR"/loss_analysis/* reports/loss-analysis/
       - name: Run fraud baseline assignment
         env:
           PYTHONPATH: ${{ github.workspace }}/ai-service
