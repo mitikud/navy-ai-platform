@@ -88,3 +88,54 @@ using binary cross-entropy and Brier score.
 
 Oracle scenarios are demonstrations only and
 must not be treated as deployable models.
+
+## Part 3 - Gradient Descent and Optimization
+
+### Mathematical Foundations
+
+- Mathematical optimization
+- Analytical and numerical derivatives
+- Partial derivatives
+- Gradient vectors
+- Chain rule
+- Loss function derivatives
+
+### Training Strategies
+
+- Batch gradient descent
+- Stochastic gradient descent
+- Mini-batch gradient descent
+
+### Optimization Algorithms
+
+- Gradient descent
+- Momentum
+- RMSProp
+- Adam
+
+### Enterprise Components
+
+- GradientEngine
+- OptimizationConfig
+- OptimizationEngine
+- OptimizationResult
+- EpochRecord
+- StopReason
+
+### Training Controls
+
+- Gradient clipping
+- Numerical stability validation
+- Reproducible random initialization and shuffling
+- Gradient-based convergence
+- Validation-based early stopping
+- Best parameter restoration
+
+### Enterprise Assignment
+
+Train and compare four optimizers using the
+preprocessed synthetic NavyAI fraud dataset.
+
+Select the optimizer using validation loss
+and evaluate only the selected candidate
+on the test partition.

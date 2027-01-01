@@ -385,6 +385,49 @@ jobs:
           mkdir -p reports/baseline
 
           cp "$RUN_DIR"/baseline_evaluation/* reports/baseline/
+      - name: Run optimization mathematical foundations
+        run: |
+          python machine-learning/optimization/01_mathematical_optimization.py
+          python machine-learning/optimization/02_derivatives.py
+          python machine-learning/optimization/03_partial_derivatives.py
+          python machine-learning/optimization/04_gradient_vectors.py
+          python machine-learning/optimization/05_chain_rule.py
+          python machine-learning/optimization/06_loss_derivatives.py
+
+      - name: Run gradient descent fundamentals
+        run: |
+          python machine-learning/optimization/07_gradient_descent.py
+          python machine-learning/optimization/08_learning_rate.py
+          python machine-learning/optimization/09_batch_gradient_descent.py
+          python machine-learning/optimization/10_stochastic_gradient_descent.py
+          python machine-learning/optimization/11_mini_batch_gradient_descent.py
+
+      - name: Run advanced optimization algorithms
+        run: |
+          python machine-learning/optimization/12_momentum.py
+          python machine-learning/optimization/13_rmsprop.py
+          python machine-learning/optimization/14_adam.py
+          python machine-learning/optimization/15_early_stopping.py
+
+      - name: Run enterprise optimization demonstration
+        run: |
+          python ai-service/optimization_demo.py
+
+      - name: Run NavyAI fraud optimization assignment
+        env:
+          PYTHONPATH: ${{ github.workspace }}/ai-service
+        run: |
+          RUN_DIR=$(find data/processed/enterprise -mindepth 1 -maxdepth 1 -type d | sort | tail -n 1)
+
+          test -n "$RUN_DIR"
+
+          python machine-learning/exercises/03_optimization_solution.py --dataset-dir "$RUN_DIR"
+
+          mkdir -p reports/optimization/regression
+          mkdir -p reports/optimization/fraud
+
+          cp data/processed/optimization/*.csv reports/optimization/regression/
+          cp "$RUN_DIR"/optimization/* reports/optimization/fraud/
       - name: Verify generated pipeline artifacts
         run: |
           python -c "from pathlib import Path; assert list(Path('artifacts/preprocessing').rglob('pipeline.joblib')), 'Missing pipeline artifact'"
