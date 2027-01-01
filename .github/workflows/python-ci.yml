@@ -412,7 +412,44 @@ jobs:
       - name: Run enterprise optimization demonstration
         run: |
           python ai-service/optimization_demo.py
+      - name: Run linear regression foundations
+        run: |
+          python machine-learning/regression/01_simple_linear_regression.py
+          python machine-learning/regression/02_multiple_linear_regression.py
+          python machine-learning/regression/03_ordinary_least_squares.py
+          python machine-learning/regression/04_normal_equation.py
+          python machine-learning/regression/05_pseudoinverse.py
+          python machine-learning/regression/06_polynomial_regression.py
 
+      - name: Run regression regularization examples
+        run: |
+          python machine-learning/regression/07_ridge_regression.py
+          python machine-learning/regression/08_lasso_regression.py
+          python machine-learning/regression/09_elastic_net.py
+
+      - name: Run regression evaluation examples
+        run: |
+          python machine-learning/regression/10_residual_analysis.py
+          python machine-learning/regression/11_r_squared.py
+          python machine-learning/regression/12_regression_assumptions.py
+
+      - name: Run enterprise regression demonstration
+        run: |
+          python ai-service/linear_regression_demo.py
+
+      - name: Run NavyAI transaction forecasting
+        env:
+          PYTHONPATH: ${{ github.workspace }}/ai-service
+        run: |
+          python machine-learning/exercises/04_transaction_forecasting_solution.py
+
+      - name: Collect regression reports
+        run: |
+          mkdir -p reports/regression
+          mkdir -p reports/forecasting
+
+          cp data/processed/regression/*.csv reports/regression/
+          cp data/processed/forecasting/* reports/forecasting/
       - name: Run NavyAI fraud optimization assignment
         env:
           PYTHONPATH: ${{ github.workspace }}/ai-service

@@ -139,3 +139,55 @@ preprocessed synthetic NavyAI fraud dataset.
 Select the optimizer using validation loss
 and evaluate only the selected candidate
 on the test partition.
+
+## Part 4 - Linear Regression from Scratch
+
+### Mathematical Foundations
+
+- Simple linear regression
+- Multiple linear regression
+- Ordinary least squares
+- Normal equation
+- Moore-Penrose pseudoinverse
+- Polynomial regression
+
+### Regularization
+
+- Ridge regression
+- Lasso regression
+- Elastic Net
+- Coordinate descent
+- Soft thresholding
+
+### Enterprise Components
+
+- RegressionConfig
+- RegressionMethod
+- RegressionMetricsEngine
+- LinearRegressionEngine
+- RegressionTrainingResult
+
+### Evaluation
+
+- Mean absolute error
+- Mean squared error
+- Root mean squared error
+- R-squared
+- Adjusted R-squared
+- Residual analysis
+- Convergence diagnostics
+
+### Enterprise Assignment
+
+Predict future transaction amounts using
+strictly historical customer transaction data.
+
+Use chronological training, validation and
+test partitions.
+
+Compare regression candidates against a
+historical mean baseline.
+
+Select models using validation RMSE and
+evaluate only the selected candidate on
+the test partition.
